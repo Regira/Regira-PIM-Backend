@@ -9,21 +9,21 @@
 
 	<ItemGroup>
 		<!-- 10.0.x floor comes from Regira.Security.Authentication.Web -->
-		<PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="10.0.13" />
-		<PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="10.0.13">
+		<PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="10.0.15" />
+		<PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="10.0.15">
 		  <PrivateAssets>all</PrivateAssets>
 		  <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
 		</PackageReference>
-		<PackageReference Include="Scalar.AspNetCore" Version="2.18.2" />
-		<PackageReference Include="Serilog.AspNetCore" Version="10.0.0" />
-		<PackageReference Include="Serilog.Settings.Configuration" Version="10.0.1" />
+		<PackageReference Include="Scalar.AspNetCore" Version="3.4.1" />
+		<PackageReference Include="Serilog.AspNetCore" Version="11.0.0" />
+		<PackageReference Include="Serilog.Settings.Configuration" Version="11.0.0" />
 		<PackageReference Include="Serilog.Sinks.Console" Version="6.1.1" />
 		<PackageReference Include="Serilog.Sinks.File" Version="7.0.0" />
 	</ItemGroup>
 
 	<ItemGroup>
-		<PackageReference Include="Regira.Licensing" Version="6.6.0" />
-		<PackageReference Include="Regira.Security.Authentication.Web" Version="6.6.0" />
+		<PackageReference Include="Regira.Licensing" Version="6.6.3" />
+		<PackageReference Include="Regira.Security.Authentication.Web" Version="6.6.3" />
 	</ItemGroup>
 
 	<ItemGroup>

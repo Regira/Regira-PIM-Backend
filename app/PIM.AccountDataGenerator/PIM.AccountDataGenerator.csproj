@@ -18,11 +18,11 @@
 
   <ItemGroup>
 	<PackageReference Include="Bogus" Version="35.6.5" />
-	<PackageReference Include="Microsoft.Extensions.Configuration.Json" Version="10.0.13" />
-	<PackageReference Include="Microsoft.Extensions.Configuration.UserSecrets" Version="10.0.13" />
-	<PackageReference Include="Microsoft.Extensions.Hosting" Version="10.0.13" />
-	<PackageReference Include="Serilog.Extensions.Hosting" Version="10.0.0" />
-	<PackageReference Include="Serilog.Settings.Configuration" Version="10.0.1" />
+	<PackageReference Include="Microsoft.Extensions.Configuration.Json" Version="11.0.0" />
+	<PackageReference Include="Microsoft.Extensions.Configuration.UserSecrets" Version="11.0.0" />
+	<PackageReference Include="Microsoft.Extensions.Hosting" Version="11.0.0" />
+	<PackageReference Include="Serilog.Extensions.Hosting" Version="11.0.0" />
+	<PackageReference Include="Serilog.Settings.Configuration" Version="11.0.0" />
 	<PackageReference Include="Serilog.Sinks.Console" Version="6.1.1" />
   </ItemGroup>
 

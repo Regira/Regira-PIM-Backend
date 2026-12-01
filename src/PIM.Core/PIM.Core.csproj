@@ -7,13 +7,8 @@
   </PropertyGroup>
 
   <ItemGroup>
-	<PackageReference Include="Regira.Entities" Version="6.6.0" />
-	<PackageReference Include="Regira.TreeList" Version="6.6.0" />
-  </ItemGroup>
-
-  <ItemGroup>
-	<!-- Fix vulnerability -->
-	<PackageReference Include="System.Security.Cryptography.Pkcs" Version="10.0.13" />
+	<PackageReference Include="Regira.Entities" Version="6.6.3" />
+	<PackageReference Include="Regira.TreeList" Version="6.6.3" />
   </ItemGroup>
 
 </Project>
