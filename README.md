@@ -23,7 +23,7 @@ A live instance is running, backed by a separate front-end app.
 
 | Layer | Technology |
 |---|---|
-| Framework | .NET 10 / ASP.NET Core |
+| Framework | .NET 11 / ASP.NET Core |
 | ORM | [Entity Framework Core](https://www.nuget.org/packages/microsoft.entityframeworkcore/) (SQL Server or SQLite) |
 | DTO mapping | [Mapster](https://www.nuget.org/packages/Mapster/) via `Regira.Entities.Mapping.Mapster` |
 | Tree queries | [Regira.TreeList](https://regira.github.io/Regira-Packages/src/TreeList/) |
