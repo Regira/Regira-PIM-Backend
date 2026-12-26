@@ -13,7 +13,6 @@ public class ProductInputDto
     public Guid ConcurrencyToken { get; set; }
     public int? UnitTypeId { get; set; }
     public decimal? DefaultQuantity { get; set; }
-    public bool AllowAdditions { get; set; } = true;
     public ICollection<ProductFacetInputDto>? Facets { get; set; }
     public ICollection<ProductComponentInputDto>? Components { get; set; }
     public ICollection<ProductSupplierInputDto>? Suppliers { get; set; }

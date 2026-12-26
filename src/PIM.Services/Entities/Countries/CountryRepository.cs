@@ -1,6 +1,7 @@
 ﻿using PIM.Core.Abstractions;
 using Regira.DAL.Paging;
 using Regira.Entities.Models;
+using Regira.Entities.Services;
 using Regira.Entities.Services.Abstractions;
 using Regira.Globalization.Utilities;
 using Regira.Utilities;
@@ -111,36 +112,34 @@ public class CountryRepository(ICultureContext cultureContext) : IEntityService<
     }
     protected virtual SearchObject<string>? Convert(object? so)
     {
-        if (so == null)
-        {
-            return null;
-        }
-        return so as SearchObject<string> ?? ObjectUtility.Create<SearchObject<string>>(so);
+        return SearchObjectCoercion.Coerce<SearchObject<string>>(so);
     }
     static string? GetInitials(string? input)
         => string.IsNullOrWhiteSpace(input) ? input : string.Join("", input.Split(' ').Select(s => s.First()));
 
 
     #region NotSupported
+    // reference data without a table: a write answers 403
+    static EntityForbiddenException ReadOnly() => new("Countries are read-only.");
     public Task Add(CountryEntity item, CancellationToken token = default)
     {
-        throw new NotImplementedException();
+        throw ReadOnly();
     }
     public Task<CountryEntity?> Modify(CountryEntity item, CancellationToken token = default)
     {
-        throw new NotImplementedException();
+        throw ReadOnly();
     }
     public Task Save(CountryEntity item, CancellationToken token = default)
     {
-        throw new NotImplementedException();
+        throw ReadOnly();
     }
     public Task Remove(CountryEntity item, CancellationToken token = default)
     {
-        throw new NotImplementedException();
+        throw ReadOnly();
     }
     public Task<int> SaveChanges(CancellationToken token = default)
     {
-        throw new NotImplementedException();
+        throw ReadOnly();
     }
     #endregion
 }

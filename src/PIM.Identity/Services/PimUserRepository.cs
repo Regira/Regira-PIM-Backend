@@ -6,8 +6,8 @@ using PIM.Identity.Models;
 using Regira.DAL.Paging;
 using Regira.Entities.Models;
 using Regira.Entities.QueryBuilders.Abstractions;
+using Regira.Entities.Services;
 using Regira.Entities.Services.Abstractions;
-using Regira.Utilities;
 
 namespace PIM.Identity.Services;
 
@@ -58,7 +58,10 @@ public class PimUserRepository(AccountsDbContext dbContext, UserManager<PimIdent
         return query;
     }
     public IQueryable<PimIdentityUser> Filter(IQueryable<PimIdentityUser> query, IList<PimUserSearchObject?> searchObjects)
-        => searchObjects.Aggregate((IQueryable<PimIdentityUser>?)null, (r, so) => r == null ? Filter(query, so) : r.Union(Filter(query, so))) ?? query;
+        // an empty list filters as one null search object, so the registered filters always run
+        => (searchObjects.Count == 0 ? [null] : searchObjects)
+            .Select(so => Filter(query, so))
+            .Aggregate((a, b) => a.Union(b));
     public IQueryable<PimIdentityUser> AddIncludes(IQueryable<PimIdentityUser> query, PimUserIncludes? includes)
     {
         if (includes != null)
@@ -89,10 +92,8 @@ public class PimUserRepository(AccountsDbContext dbContext, UserManager<PimIdent
         var result = string.IsNullOrWhiteSpace(model.NewPassword)
             ? await userManager.CreateAsync(item)
             : await userManager.CreateAsync(item, model.NewPassword);
-        if (result.Succeeded)
-        {
-            await Modify(model, item, token);
-        }
+        ThrowIfRefused(result, model);
+        await Modify(model, item, token);
     }
     public async Task<PimUserEntity?> Modify(PimUserEntity model, CancellationToken token = default)
     {
@@ -128,7 +129,7 @@ public class PimUserRepository(AccountsDbContext dbContext, UserManager<PimIdent
         var user = await userManager.FindByIdAsync(item.Id);
         if (user != null)
         {
-            await userManager.DeleteAsync(user);
+            ThrowIfRefused(await userManager.DeleteAsync(user), item);
         }
     }
 
@@ -142,10 +143,6 @@ public class PimUserRepository(AccountsDbContext dbContext, UserManager<PimIdent
         if (original != null)
         {
             dbContext.Entry(original).CurrentValues.SetValues(model);
-            if (!string.IsNullOrWhiteSpace(model.NewPassword))
-            {
-                original.PasswordHash = userManager.PasswordHasher.HashPassword(original, model.NewPassword);
-            }
         }
         if (model.UserClaims?.Any() == true)
         {
@@ -162,11 +159,33 @@ public class PimUserRepository(AccountsDbContext dbContext, UserManager<PimIdent
         {
             entry.State = EntityState.Modified;
         }
-        var result = await userManager.UpdateAsync(item);
-        if (!result.Succeeded)
+        // a new password goes through Identity: its validators run and the security stamp changes; both calls save the whole user
+        var result = string.IsNullOrWhiteSpace(model.NewPassword)
+            ? await userManager.UpdateAsync(item)
+            : await userManager.ResetPasswordAsync(item, await userManager.GeneratePasswordResetTokenAsync(item), model.NewPassword);
+        ThrowIfRefused(result, model);
+    }
+    // what Identity refuses (a taken name or e-mail, a weak password) answers 400 on the field it is about
+    static void ThrowIfRefused(IdentityResult result, PimUserEntity model)
+    {
+        if (result.Succeeded)
         {
-            throw new Exception(result.Errors.FirstOrDefault()?.Code);
+            return;
         }
+
+        throw new EntityInputException<PimUserEntity>("Invalid user")
+        {
+            Item = model,
+            InputErrors = result.Errors
+                .GroupBy(e => e.Code switch
+                {
+                    _ when e.Code.StartsWith("Password") => nameof(model.NewPassword),
+                    _ when e.Code.EndsWith("Email") => nameof(model.Email),
+                    _ when e.Code.EndsWith("UserName") => nameof(model.UserName),
+                    _ => e.Code
+                })
+                .ToDictionary(g => g.Key, g => string.Join(" ", g.Select(e => e.Description)))
+        };
     }
     public Task Modify(PimUserEntity item, PimIdentityUser original, CancellationToken token = default)
     {
@@ -214,6 +233,5 @@ public class PimUserRepository(AccountsDbContext dbContext, UserManager<PimIdent
 
 
     protected PimUserSearchObject? Convert(object? so)
-        => so == null ? null
-            : so as PimUserSearchObject ?? ObjectUtility.Create<PimUserSearchObject>(so);
+        => SearchObjectCoercion.Coerce<PimUserSearchObject>(so);
 }

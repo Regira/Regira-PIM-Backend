@@ -64,7 +64,7 @@ public static class ServiceCollectionExtensions
                 .UseEntities<PimDbContext>(options =>
                 {
                     options.UseDefaults();
-                    // allow get all items
+                    // no default page size: a request without one gets every row, up to the library's maximum of 1,000
                     options.SetPageSize();
                     // every entity with a start and an end date (parties)
                     options.AddValidator<StartEndDateValidator>();
