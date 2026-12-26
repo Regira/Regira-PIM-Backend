@@ -1,7 +1,4 @@
-using System.Globalization;
 using Bogus;
-using CsvHelper;
-using CsvHelper.Configuration;
 using Microsoft.Extensions.Logging;
 using PIM.Models.Catalog.Products;
 using PIM.Models.Catalog.UnitTypes;
@@ -45,17 +42,12 @@ public class CatalogSeeder(IEntityRepository<Product> productService, IEntitySer
     /// </summary>
     private static IReadOnlyDictionary<string, (string Description, string UnitCode, string[] CategoryCodes, bool IsAssembled)> LoadCanonicalIngredientsFromCsv()
     {
-        var path = Path.Combine(AppContext.BaseDirectory, "Assets", "ingredients.csv");
+        var path = CsvAssets.GetPath("ingredients.csv");
 
         if (!File.Exists(path))
             return new Dictionary<string, (string, string, string[], bool)>(StringComparer.OrdinalIgnoreCase);
 
-        var config = new CsvConfiguration(CultureInfo.InvariantCulture) { HasHeaderRecord = true };
-
-        using var reader = new StreamReader(path);
-        using var csv = new CsvReader(reader, config);
-
-        var ingredients = csv.GetRecords<IngredientCsvRow>()
+        var ingredients = CsvAssets.Read<IngredientCsvRow>("ingredients.csv")
             .ToDictionary(
                 row => row.Title,
                 row =>

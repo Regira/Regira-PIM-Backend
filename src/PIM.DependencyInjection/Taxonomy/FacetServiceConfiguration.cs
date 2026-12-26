@@ -21,6 +21,7 @@ public static class FacetServiceConfiguration
             e.Related(x => x.ParentEntities);
             e.Related(x => x.ChildEntities);
             e.Related(x => x.FacetParentGroups);
+            e.Related(x => x.FacetChildGroups);
             e.AddValidator<FacetHierarchyValidator>();
             // A renamed, archived or restored facet changes the search text of the products it is linked to
             e.React(c => c.Kind == EntityChangeKind.Modified && (c.HasChanged(x => x.Title) || c.HasChanged(x => x.IsArchived)),

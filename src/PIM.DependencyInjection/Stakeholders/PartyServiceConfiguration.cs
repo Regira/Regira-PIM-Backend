@@ -1,9 +1,9 @@
-using PIM.Core.Extensions;
 using PIM.Data;
 using PIM.DependencyInjection.Catalog;
 using PIM.Models.Stakeholders.Parties;
 using PIM.Services.Entities.Stakeholders.Abstractions;
 using PIM.Services.Entities.Stakeholders.Parties;
+using Regira.Entities.Extensions;
 using Regira.Entities.DependencyInjection.ServiceCollections.Abstractions;
 using Regira.Entities.Reactors.Abstractions;
 
@@ -19,15 +19,15 @@ public static class PartyServiceConfiguration
             e.AddSortBy<PartySortingQueryBuilder>();
             e.AddIncludes<PartyIncludingQueryBuilder>();
 
-            e.Related(item => item.ContactData, item => item.ContactData?.Prepare());
-            e.Related(item => item.Addresses, item => item.Addresses?.Prepare());
+            e.Related(item => item.ContactData, item => item.ContactData?.SetSortOrder());
+            e.Related(item => item.Addresses, item => item.Addresses?.SetSortOrder());
             e.Related(
-                item => item.ChildRelationships, item => item.ChildRelationships?.Prepare(),
-                rel => rel.Related(r => r.ContactData, r => r.ContactData?.Prepare())
+                item => item.ChildRelationships, item => item.ChildRelationships?.SetSortOrder(),
+                rel => rel.Related(r => r.ContactData, r => r.ContactData?.SetSortOrder())
             );
             e.Related(
-                item => item.ParentRelationships, item => item.ParentRelationships?.Prepare(),
-                rel => rel.Related(r => r.ContactData, r => r.ContactData?.Prepare())
+                item => item.ParentRelationships, item => item.ParentRelationships?.SetSortOrder(),
+                rel => rel.Related(r => r.ContactData, r => r.ContactData?.SetSortOrder())
             );
 
             e.AddNormalizer<PartyNormalizer>();

@@ -16,7 +16,9 @@ public class FacetIncludingQueryBuilder : IIncludableQueryBuilder<Facet, int, Fa
         if (includes.Value.HasFlag(FacetIncludes.Children))
             query = query.Include(x => x.ChildEntities!.Where(f => !f.Child!.IsArchived)).ThenInclude(x => x.Child);
         if (includes.Value.HasFlag(FacetIncludes.FacetGroups))
-            query = query.Include(x => x.FacetParentGroups!.Where(f => !f.FacetGroup!.IsArchived)).ThenInclude(x => x.FacetGroup);
+            query = query
+                .Include(x => x.FacetParentGroups!.Where(f => !f.FacetGroup!.IsArchived)).ThenInclude(x => x.FacetGroup)
+                .Include(x => x.FacetChildGroups!.Where(f => !f.FacetGroup!.IsArchived)).ThenInclude(x => x.FacetGroup);
 
         return query;
     }

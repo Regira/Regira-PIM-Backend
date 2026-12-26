@@ -19,7 +19,8 @@ public class FacetHierarchyValidator(PimDbContext dbContext) : EntityValidatorBa
         var item = context.Item;
         // null = the save leaves those links as they are
         if (context.Operation == EntityWriteOperation.Remove
-            || (item.ParentEntities == null && item.ChildEntities == null && item.FacetParentGroups == null))
+            || (item.ParentEntities == null && item.ChildEntities == null
+                && item.FacetParentGroups == null && item.FacetChildGroups == null))
         {
             return;
         }
@@ -27,17 +28,17 @@ public class FacetHierarchyValidator(PimDbContext dbContext) : EntityValidatorBa
         var storedParentFacets = await dbContext.Set<FacetLink>().Where(l => l.ChildId == item.Id).Select(l => l.ParentId).ToListAsync(token);
         var storedParentGroups = await dbContext.Set<FacetParentGroup>().Where(g => g.FacetId == item.Id).Select(g => g.FacetGroupId).ToListAsync(token);
         var storedChildFacets = await dbContext.Set<FacetLink>().Where(l => l.ParentId == item.Id).Select(l => l.ChildId).ToListAsync(token);
+        var storedChildGroups = await dbContext.Set<FacetChildGroup>().Where(g => g.FacetId == item.Id).Select(g => g.FacetGroupId).ToListAsync(token);
         var parentFacets = item.ParentEntities != null ? dbContext.Kept(item.ParentEntities).Select(l => l.ParentId).ToList() : storedParentFacets;
         var parentGroups = item.FacetParentGroups != null ? dbContext.Kept(item.FacetParentGroups).Select(g => g.FacetGroupId).ToList() : storedParentGroups;
         var childFacets = item.ChildEntities != null ? dbContext.Kept(item.ChildEntities).Select(l => l.ChildId).ToList() : storedChildFacets;
+        var childGroups = item.FacetChildGroups != null ? dbContext.Kept(item.FacetChildGroups).Select(g => g.FacetGroupId).ToList() : storedChildGroups;
         // the links as stored: this save adds none that could close a cycle
         if (parentFacets.ToHashSet().SetEquals(storedParentFacets) && parentGroups.ToHashSet().SetEquals(storedParentGroups)
-            && childFacets.ToHashSet().SetEquals(storedChildFacets))
+            && childFacets.ToHashSet().SetEquals(storedChildFacets) && childGroups.ToHashSet().SetEquals(storedChildGroups))
         {
             return;
         }
-        // its child groups are saved through the groups
-        var childGroups = await dbContext.Set<FacetChildGroup>().Where(g => g.FacetId == item.Id).Select(g => g.FacetGroupId).ToListAsync(token);
 
         if (item.Id != 0 && (parentFacets.Contains(item.Id) || childFacets.Contains(item.Id)))
         {

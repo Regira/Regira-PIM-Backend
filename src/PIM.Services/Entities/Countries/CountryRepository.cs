@@ -20,6 +20,10 @@ public class CountryRepository(ICultureContext cultureContext) : IEntityService<
     public Task<IList<CountryEntity>> List(SearchObject<string>? so = null, PagingInfo? pagingInfo = null, CancellationToken token = default)
     {
         var query = CountryUtility.GetCountries();
+        if (!string.IsNullOrWhiteSpace(so?.Id))
+        {
+            query = query.Where(x => x.Iso2Code.Equals(so.Id, StringComparison.InvariantCultureIgnoreCase));
+        }
         if (!string.IsNullOrWhiteSpace(so?.Q))
         {
             query = query

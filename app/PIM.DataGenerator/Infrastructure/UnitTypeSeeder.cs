@@ -1,6 +1,3 @@
-using System.Globalization;
-using CsvHelper;
-using CsvHelper.Configuration;
 using Microsoft.Extensions.Logging;
 using PIM.Models.Catalog.UnitTypes;
 using Regira.Entities.Services.Abstractions;
@@ -35,15 +32,6 @@ public class UnitTypeSeeder(IEntityService<UnitType> unitTypeService, ILogger<Un
 
     private static IReadOnlyList<UnitTypeCsvRow> ReadFromCsv()
     {
-        var path = Path.Combine(AppContext.BaseDirectory, "Assets", "unit-types.csv");
-        var config = new CsvConfiguration(CultureInfo.InvariantCulture)
-        {
-            HasHeaderRecord = true,
-        };
-
-        using var reader = new StreamReader(path);
-        using var csv = new CsvReader(reader, config);
-
-        return csv.GetRecords<UnitTypeCsvRow>().ToList();
+        return CsvAssets.Read<UnitTypeCsvRow>("unit-types.csv");
     }
 }

@@ -18,12 +18,14 @@
 
   <ItemGroup>
 	<PackageReference Include="Bogus" Version="35.6.5" />
-	<PackageReference Include="Microsoft.Extensions.Configuration.Json" Version="11.0.0" />
-	<PackageReference Include="Microsoft.Extensions.Configuration.UserSecrets" Version="11.0.0" />
-	<PackageReference Include="Microsoft.Extensions.Hosting" Version="11.0.0" />
-	<PackageReference Include="Serilog.Extensions.Hosting" Version="11.0.0" />
-	<PackageReference Include="Serilog.Settings.Configuration" Version="11.0.0" />
-	<PackageReference Include="Serilog.Sinks.Console" Version="6.1.1" />
+	<PackageReference Include="Microsoft.Extensions.Configuration.Json" Version="11.0.1" />
+	<PackageReference Include="Microsoft.Extensions.Configuration.UserSecrets" Version="11.0.1" />
+	<PackageReference Include="Microsoft.Extensions.Hosting" Version="11.0.1" />
+	<PackageReference Include="Serilog.Extensions.Hosting" Version="11.0.1" />
+	<!-- lifts the System.Text.Json 11.0.0 (GHSA-mr7c-36pq-2g89, GHSA-jhxf-6qff-p2jg) that Serilog.Settings.Configuration brings in -->
+	<PackageReference Include="Microsoft.Extensions.DependencyModel" Version="11.0.1" />
+	<PackageReference Include="Serilog.Settings.Configuration" Version="11.0.1" />
+	<PackageReference Include="Serilog.Sinks.Console" Version="6.1.2" />
   </ItemGroup>
 
   <ItemGroup>

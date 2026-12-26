@@ -1,6 +1,3 @@
-using System.Globalization;
-using CsvHelper;
-using CsvHelper.Configuration;
 
 namespace PIM.DataGenerator.Infrastructure;
 
@@ -109,13 +106,7 @@ public static class RecipeDataLoader
 
     public static IReadOnlyList<RecipeEntry> Load()
     {
-        var path = Path.Combine(AppContext.BaseDirectory, "Assets", "recipes-per-country.csv");
-        var config = new CsvConfiguration(CultureInfo.InvariantCulture) { HasHeaderRecord = true };
-
-        using var reader = new StreamReader(path);
-        using var csv = new CsvReader(reader, config);
-
-        return csv.GetRecords<RecipeCsvRow>()
+        return CsvAssets.Read<RecipeCsvRow>("recipes-per-country.csv")
             .Select(row =>
             {
                 var names = row.Ingredients.Split(';').Select(n => n.Trim()).ToList();
@@ -142,17 +133,11 @@ public static class RecipeDataLoader
 
     public static IReadOnlyList<PartialDishEntry> LoadPartialDishes()
     {
-        var path = Path.Combine(AppContext.BaseDirectory, "Assets", "partial-dishes.csv");
+        var path = CsvAssets.GetPath("partial-dishes.csv");
 
         if (!File.Exists(path)) return [];
 
-        var config = new CsvConfiguration(CultureInfo.InvariantCulture) { HasHeaderRecord = true };
-
-        using var reader = new StreamReader(path);
-        using var csv = new CsvReader(reader, config);
-
-        // Materialise before the reader is disposed
-        var rows = csv.GetRecords<PartialDishCsvRow>().ToList();
+        var rows = CsvAssets.Read<PartialDishCsvRow>("partial-dishes.csv");
         return rows
             .Select(row =>
             {
@@ -171,24 +156,12 @@ public static class RecipeDataLoader
 
     public static IReadOnlyList<FacetCategoryEntry> LoadFacetCategories()
     {
-        var path = Path.Combine(AppContext.BaseDirectory, "Assets", "facets.csv");
-        var config = new CsvConfiguration(CultureInfo.InvariantCulture) { HasHeaderRecord = true };
-
-        using var reader = new StreamReader(path);
-        using var csv = new CsvReader(reader, config);
-
-        return csv.GetRecords<FacetCategoryEntry>().ToList();
+        return CsvAssets.Read<FacetCategoryEntry>("facets.csv");
     }
 
     public static IReadOnlyList<FacetGroupEntry> LoadFacetGroups()
     {
-        var path = Path.Combine(AppContext.BaseDirectory, "Assets", "facet-groups.csv");
-        var config = new CsvConfiguration(CultureInfo.InvariantCulture) { HasHeaderRecord = true };
-
-        using var reader = new StreamReader(path);
-        using var csv = new CsvReader(reader, config);
-
-        return csv.GetRecords<FacetGroupEntry>().ToList();
+        return CsvAssets.Read<FacetGroupEntry>("facet-groups.csv");
     }
 
     private static IngredientEntry ParseIngredientEntry(string part)

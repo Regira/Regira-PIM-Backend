@@ -15,7 +15,7 @@ A live instance is running, backed by a separate front-end app.
 | 🌐 Live demo | [pim.regira.com/manager](https://pim.regira.com/manager/) |
 | 💻 Front-end app | [Regira/Regira-PIM-Admin](https://github.com/Regira/Regira-PIM-Admin) |
 
-> ⚠️ **A valid license for Regira Entities is required to run this example.** You can request one — including a free trial — at [regira.com/licensing?product=regira.entities](https://regira.com/licensing?product=regira.entities#request). See [License](#license) for details.
+> ℹ️ **No license key is needed to run this example for development, evaluation or tests.** Production use above the Community terms needs a plan. See [License](#license) for details.
 
 ---
 
@@ -248,7 +248,7 @@ dotnet run --project app/PIM.Manager.API
 # http://localhost:<port>/scalar
 ```
 
-> ⚠️ **A license for Regira Entities is required to run this example.** Set `Regira:LicenseKey` in `appsettings.json` (or as an environment variable). You can request a license — including a free trial — at [regira.com/licensing?product=regira.entities](https://regira.com/licensing?product=regira.entities#request).
+> ℹ️ No Regira Entities license key is needed for development. See [License](#license) below.
 
 Switch to SQL Server by replacing the `ConnectionStrings:PimDb` value and the EF provider in `appsettings.json`.
 
@@ -285,11 +285,11 @@ Obtain a token via `POST /account/login`. The `AccountsDbContext` runs in a sepa
 
 ## License
 
-The sample code in this repository is licensed under the **MIT License** — see [LICENSE](LICENSE). The referenced Regira NuGet packages keep their own licenses (most are Apache-2.0; the Entities registration packages are commercially licensed with a free tier).
+The sample code in this repository is licensed under the **MIT License** — see [LICENSE](LICENSE). The referenced Regira NuGet packages keep their own licenses (most are Apache-2.0; the Entities registration packages are commercially licensed, with a free Community license).
 
-This example registers more entities than the free tier covers (5 simple + 2 complex), so the **Regira Entities** framework requires a valid license to run it. Without a license key the API will not start (unless validation is explicitly skipped during local development).
+**Regira Entities** has no limit on the number of entity registrations and starts without a license key. Development, evaluation and tests are free. Production use is free under the Community license for organizations that meet its terms; every other organization needs a plan. In Production, a missing key logs a warning.
 
-You can request a license — including a **free trial** — here:
+More about the terms and how to request a key:
 
 ➡️ **[regira.com/licensing?product=regira.entities](https://regira.com/licensing?product=regira.entities#request)**
 
@@ -297,5 +297,3 @@ Once you have a key, provide it via either:
 
 - `Regira:LicenseKey` in `appsettings.json`, or
 - the `Regira__LicenseKey` environment variable.
-
-For local development only, set `REGIRA_LICENSE_SKIP_VALIDATION=true` to bypass validation.
